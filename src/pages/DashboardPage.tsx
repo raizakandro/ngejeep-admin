@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { api } from '../services/api'
+import { connectAdminSocket, disconnectAdminSocket } from '../services/socket'
 
 interface Stats {
   totalOrders: number
@@ -48,7 +49,15 @@ export function DashboardPage() {
   useEffect(() => {
     loadData()
     const interval = setInterval(loadData, 30000)
-    return () => clearInterval(interval)
+
+    const socket = connectAdminSocket()
+    socket.on('driver:status-changed', () => loadData())
+
+    return () => {
+      clearInterval(interval)
+      socket.off('driver:status-changed')
+      disconnectAdminSocket()
+    }
   }, [])
 
   const statCards = [
