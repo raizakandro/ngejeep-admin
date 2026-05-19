@@ -6,7 +6,7 @@ let socket: Socket | null = null;
 
 export function connectAdminSocket(): Socket {
   if (socket?.connected) return socket;
-  socket = io(BASE_URL, { transports: ['websocket'] });
+  socket = io(BASE_URL);
   socket.on('connect', () => socket!.emit('admin:join'));
   return socket;
 }
