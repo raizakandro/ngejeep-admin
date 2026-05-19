@@ -7,7 +7,12 @@ let socket: Socket | null = null;
 export function connectAdminSocket(): Socket {
   if (socket?.connected) return socket;
   socket = io(BASE_URL);
-  socket.on('connect', () => socket!.emit('admin:join'));
+  socket.on('connect', () => {
+    console.log('[socket] connected, joining admin room');
+    socket!.emit('admin:join');
+  });
+  socket.on('connect_error', (err) => console.error('[socket] connect error:', err.message));
+  socket.on('driver:status-changed', (data) => console.log('[socket] driver:status-changed', data));
   return socket;
 }
 
