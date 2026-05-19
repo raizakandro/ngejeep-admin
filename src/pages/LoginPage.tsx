@@ -74,7 +74,7 @@ export function LoginPage({ onLogin }: Props) {
               type="submit"
               disabled={loading}
               className="w-full text-white font-bold py-3 rounded-xl transition-opacity"
-              style={{ backgroundColor: '#0D9488', opacity: loading ? 0.7 : 1 }}
+              style={{ backgroundColor: '#F59E0B', opacity: loading ? 0.7 : 1 }}
             >
               {loading ? 'Memproses...' : 'Masuk'}
             </button>

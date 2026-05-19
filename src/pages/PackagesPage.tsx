@@ -116,7 +116,7 @@ export function PackagesPage() {
         <button
           onClick={openAdd}
           className="px-4 py-2 text-sm font-bold text-white rounded-xl shadow"
-          style={{ backgroundColor: '#0D9488' }}
+          style={{ backgroundColor: '#F59E0B' }}
         >
           + Tambah Paket
         </button>
@@ -221,7 +221,7 @@ export function PackagesPage() {
                   type="submit"
                   disabled={loading}
                   className="flex-1 py-2.5 text-sm font-bold text-white rounded-xl disabled:opacity-60"
-                  style={{ backgroundColor: '#0D9488' }}
+                  style={{ backgroundColor: '#F59E0B' }}
                 >
                   {loading ? 'Menyimpan...' : editPkg ? 'Simpan Perubahan' : 'Tambah Paket'}
                 </button>

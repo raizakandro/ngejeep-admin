@@ -60,7 +60,7 @@ export function DriversPage() {
         <button
           onClick={() => setShowModal(true)}
           className="px-4 py-2 text-sm font-bold text-white rounded-xl shadow transition-colors"
-          style={{ backgroundColor: '#0D9488' }}
+          style={{ backgroundColor: '#F59E0B' }}
         >
           + Tambah Driver
         </button>
@@ -131,7 +131,7 @@ export function DriversPage() {
                   type="submit"
                   disabled={loading}
                   className="flex-1 py-2.5 text-sm font-bold text-white rounded-xl disabled:opacity-60"
-                  style={{ backgroundColor: '#0D9488' }}
+                  style={{ backgroundColor: '#F59E0B' }}
                 >
                   {loading ? 'Menyimpan...' : 'Tambah Driver'}
                 </button>

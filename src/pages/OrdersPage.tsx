@@ -151,7 +151,7 @@ export function OrdersPage() {
                             onClick={() => assignDriver(o.id)}
                             disabled={loading || !selectedDriver}
                             className="px-3 py-1 text-xs font-bold text-white rounded-lg disabled:opacity-50"
-                            style={{ backgroundColor: '#0D9488' }}
+                            style={{ backgroundColor: '#F59E0B' }}
                           >
                             OK
                           </button>
