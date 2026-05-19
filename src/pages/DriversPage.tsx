@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { api } from '../services/api'
+import { connectAdminSocket, disconnectAdminSocket } from '../services/socket'
 
 interface Driver {
   id: string
@@ -32,7 +33,15 @@ export function DriversPage() {
     } catch { /* silently */ }
   }, [])
 
-  useEffect(() => { loadDrivers() }, [loadDrivers])
+  useEffect(() => {
+    loadDrivers()
+    const socket = connectAdminSocket()
+    socket.on('driver:status-changed', () => loadDrivers())
+    return () => {
+      socket.off('driver:status-changed')
+      disconnectAdminSocket()
+    }
+  }, [loadDrivers])
 
   async function addDriver(e: React.FormEvent) {
     e.preventDefault(); setLoading(true); setError('')
